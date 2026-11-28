@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">VN - Edmonton</string>
+    <string name="widget_desc">Widget kinh mo iOS doi lap ngay dem ro net, day du thong tin va ty gia CAD/USD</string>
+    <string name="aod_widget_desc">Widget chuan khung ngang cho Man Hinh Khoa &amp; AOD</string>
+</resources>

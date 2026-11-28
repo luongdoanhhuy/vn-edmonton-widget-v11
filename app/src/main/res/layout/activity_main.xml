@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ios_wallpaper"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Việt Nam ⇄ Edmonton"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_sync_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Độ tương phản Ngày/Đêm cao + Thẻ thông báo AOD"
+            android:textColor="#93C5FD"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Widget Màn Hình Chính (Đầy đủ thông tin):"
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <include
+            android:id="@+id/preview_widget"
+            layout="@layout/widget_dual_clock"
+            android:layout_width="match_parent"
+            android:layout_height="220dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Widget Màn Hình Khóa (0 Nền - Có Viền):"
+            android:textColor="#FDE047"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#CC000000"
+            android:padding="6dp">
+
+            <include
+                android:id="@+id/preview_aod_widget"
+                layout="@layout/widget_aod_minimal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Time-of-day Preview Selector -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_control_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Màu nền theo khung giờ (Tự động đối lập Sáng / Tối)"
+                android:textColor="#FDE047"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rg_time_theme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <RadioButton
+                    android:id="@+id/rb_time_auto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.15"
+                    android:text="Tự động"
+                    android:textColor="#7DD3FC"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rb_time_morning"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sáng"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_time_noon"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Trưa"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_time_afternoon"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Chiều"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_time_night"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.9"
+                    android:text="Tối"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Transparency Selector -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_control_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Độ trong suốt Kính Mờ (0 Nền vẫn giữ khung viền)"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rg_glass_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <RadioButton
+                    android:id="@+id/rb_glass_0"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="80%"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_glass_1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="50%"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rb_glass_2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="25%"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_glass_3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Đậm"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <RadioButton
+                    android:id="@+id/rb_glass_4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.25"
+                    android:text="0 Nền"
+                    android:textColor="#FDE047"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Golden Call Window -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_control_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Khung giờ gọi điện thuận tiện"
+                android:textColor="#FDE047"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_call_window_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Đang tính khung giờ phù hợp..."
+                android:textColor="#E2E8F0"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 5-Day Forecast -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_control_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dự báo thời tiết 5 ngày tới"
+                android:textColor="#7DD3FC"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tv_forecast_5days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Đang tải dữ liệu dự báo 5 ngày..."
+                android:textColor="#F1F5F9"
+                android:textSize="11.5sp"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_pin_widget"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:text="➕ Thêm Widget Full ra Màn Hình Chính"
+            android:textStyle="bold"
+            android:backgroundTint="#38BDF8"
+            android:textColor="#0F172A" />
+
+        <Button
+            android:id="@+id/btn_aod_notif"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="🔔 Ghim Thẻ Giờ VN - Edmonton lên Màn Hình Khóa / AOD"
+            android:textStyle="bold"
+            android:backgroundTint="#10B981"
+            android:textColor="#0F172A" />
+
+        <Button
+            android:id="@+id/btn_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="8dp"
+            android:text="🔄 Cập nhật Thời tiết &amp; Tỷ giá ngay"
+            android:backgroundTint="#CC1E293B"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>
